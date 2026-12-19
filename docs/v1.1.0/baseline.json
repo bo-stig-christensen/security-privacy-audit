@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "source": "https://github.com/bo-stig-christensen/security-privacy-audit",
+  "commit": "48fb6359bac578487d5ddfd26add5c79a57c8cfa",
+  "tree": "c86568760600355798084a8ac2a45f64f2add5ae",
+  "recorded": "2026-12-19",
+  "scope": "All 17 tracked files at the pinned commit. Hash raw Git blob content without line-ending conversion.",
+  "manifest_expected": {
+    ".github/workflows/tests.yml": "c230d804102b79628bbc8c3393dc633a5a7e58165335d577ebee1a3032bf3b74"
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 89,
+      "sha256": "5a01d4dee5829f0bae705b6d4e49a3e6bfb09465d52a1b78c837e538ed3c5964",
+      "manifest": "match"
+    },
+    ".github/workflows/tests.yml": {
+      "bytes": 595,
+      "sha256": "5032d37b698848a66d84b11ca04040e093300c30c2cf49ffb7118807f4849a63",
+      "manifest": "mismatch"
+    },
+    ".gitignore": {
+      "bytes": 325,
+      "sha256": "4bd89909947ea178d858280baa761548c73ecbfe4eb62c18065d5a3ff4767397",
+      "manifest": "match"
+    },
+    "CHANGELOG.md": {
+      "bytes": 371,
+      "sha256": "4e34897a03907c98ba43b373b85a6c67cb66e9f17e035128bb321a576bb212b4",
+      "manifest": "match"
+    },
+    "CONTRIBUTING.md": {
+      "bytes": 971,
+      "sha256": "67d2f067fc16e73e7702c6d6e916d8ca446bfc23c4291d1cb1aea218164b7234",
+      "manifest": "match"
+    },
+    "LICENSE": {
+      "bytes": 1069,
+      "sha256": "72380798af61d6131287b0dd3c8dc5345535df641002fece3a02d7ef109c5f8e",
+      "manifest": "match"
+    },
+    "README.md": {
+      "bytes": 5506,
+      "sha256": "0d70e39cb2d8b939477404f81982c8617377e588f925a941fa40342a56fda625",
+      "manifest": "match"
+    },
+    "SECURITY.md": {
+      "bytes": 1081,
+      "sha256": "1c6b72715f37839a5c5f5d7d89eead97fc4d7506efa3ca632cd664036fe0e395",
+      "manifest": "match"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 1370,
+      "sha256": "b2e0095530580155f2a7554b1379be2cfadd15a80f8ec7ced5eba933db0b3e7f",
+      "manifest": "unlisted"
+    },
+    "SKILL.md": {
+      "bytes": 10306,
+      "sha256": "cf3e38ea13e475ec8c4a27026cb63482b932708702c78d825c27c70c612eb9ee",
+      "manifest": "match"
+    },
+    "references/security-checklist.md": {
+      "bytes": 5196,
+      "sha256": "b004fd6b50ea594430eaf7f1d8c899dcb0a78d17b6eeb09ae0336dfcffb8dbf4",
+      "manifest": "match"
+    },
+    "references/supply-chain.md": {
+      "bytes": 5481,
+      "sha256": "22a6d8a2cde575cdeb2202f4cecf7f0a1b7b5bb7ac7e37014b85f87945352e7b",
+      "manifest": "match"
+    },
+    "references/target-checklists.md": {
+      "bytes": 6264,
+      "sha256": "f3411737baad711f9f41fb6433e7d8215057252560ed136ca01fd5b899a12876",
+      "manifest": "match"
+    },
+    "scripts/audit_static.py": {
+      "bytes": 10266,
+      "sha256": "e6f795beb24f7cc78c3348531f8968a0115271534d840ccfdba6088f9572029d",
+      "manifest": "match"
+    },
+    "scripts/inspect_artifact.py": {
+      "bytes": 10556,
+      "sha256": "60c57e728e3b8f07a09c0db00850a77b4fc250d20661cc00a4587f25980e2220",
+      "manifest": "match"
+    },
+    "templates/audit-report.md": {
+      "bytes": 3338,
+      "sha256": "2029d87935b1a8a6b7387907e354ceac19a52d7cac75329f8b256cc241add561",
+      "manifest": "match"
+    },
+    "tests/test_helpers.py": {
+      "bytes": 3340,
+      "sha256": "fc81be42f32989f09e2a4df62722b02a006f3cabb278026a948006809137ca18",
+      "manifest": "match"
+    }
+  }
+}
