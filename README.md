@@ -4,6 +4,8 @@
 
 Designed for security-sensitive development environments. The skill distinguishes **what source code appears to do**, **what is shipped and executed**, and **what has been verified in a controlled runtime**. It never promises absolute safety.
 
+> **Development branch for 1.1.0** · The installed release remains 1.0.0. This branch changes helper behavior. Read the [migration and verification notes](docs/v1.1.0/hardening.md) before testing. The original checksum manifest describes the earlier baseline and must not be used to verify this working branch.
+
 ## What it reviews
 
 - **Security:** permissions, malicious or risky behavior, command execution, filesystem access, injection, credentials, and supply-chain risks.
@@ -62,12 +64,12 @@ git -C "$HOME\.config\opencode\skills\security-privacy-audit" pull --ff-only
 
 ## Optional offline utilities
 
-Python **3.10+**, standard library only; no package installation.
+Use a trusted Python **3.10+** installation with the standard library. Keep all four files under `scripts/` together. Run these commands from that trusted checkout against a stable local snapshot. Keep the output private.
 
 ```bash
-python scripts/audit_static.py path/to/repository --format json
-python scripts/inspect_artifact.py path/to/package.tgz --source-dir path/to/repository
-python -m unittest discover -s tests -v
+python -I -B scripts/audit_static.py path/to/repository --format json
+python -I -B scripts/inspect_artifact.py path/to/package.tgz --source-dir path/to/repository
+python -I -B -m unittest discover -s tests -v
 ```
 
 - `audit_static.py` highlights suspicious **file locations and rule identifiers**, not matching source lines or secret values.
@@ -85,7 +87,7 @@ Heuristic matches are leads to investigate, not proof of vulnerabilities. **A cl
 
 ## Status
 
-Version **1.0.0**. Initial public release. Python utilities are exercised by the included unit tests; they are not a substitute for professional security testing or an independently validated review.
+The baseline is **1.0.0**. Work toward 1.1.0 is in progress. Python utilities are exercised by the included unit tests; they are not a substitute for professional security testing or an independently validated review.
 
 ## Contributing and security
 

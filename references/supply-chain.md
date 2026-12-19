@@ -21,11 +21,14 @@ Never run target software as part of the default audit. Inspect packaging metada
 - Vulnerability databases: OSV / GHSA / NVD, date-stamp the result. OSV-Scanner covers many package lockfiles; do not upload a private manifest by default.
 - OpenSSF Scorecard: helpful for project hygiene (branch protection, dangerous workflows, pinned deps, etc.), but never substitutes for inspecting executable behavior.
 
-## Read-only scripts included with this skill
+## Optional offline helpers
 
-`python scripts/audit_static.py DIRECTORY --format json`: scans text files and emits only locations/rule IDs; does not follow symlinks; not a security proof.
+Run these commands from the reviewed skill directory with a trusted Python 3.10+ interpreter. Both helpers depend on `scripts/audit_safety.py`. The archive helper also needs `scripts/archive_limits.py` in the same directory. Use a local snapshot that cannot change during inspection. Avoid network shares, mapped drives and synchronized folders. A concurrent change can invalidate a path check before a read. Enforce network restrictions separately on the host. The helpers do not measure host traffic.
 
-`python scripts/inspect_artifact.py ARCHIVE --source-dir PATH`: archive inventory, SHA256, path traversal and symlink flags, comparison for identical-path packaged source files; no extraction, imports or execution. Supports `.tgz`, `.tar.gz`, `.tar`, `.zip`, `.whl`, `.nupkg`. Big/unreadable members are skipped and reported.
+- `python -I -B scripts/audit_static.py DIRECTORY --format json` reports locations and rule identifiers for selected text files. Check exclusions, skipped entries and long lines before interpreting results.
+- `python -I -B scripts/inspect_artifact.py ARCHIVE` inventories ZIP, wheel, NuGet ZIP, TAR and TGZ files without extracting or executing members. Add `--source-dir PATH` for a previously approved local source tree. Separate mismatches from missing or unreadable files.
+
+Capture limit reasons and missing evidence separately from any display truncation. Keep raw inventories private. Even sanitized reports can retain identifying relative paths and file digests.
 
 ## Provenance assurance matrix
 
